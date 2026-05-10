@@ -1,4 +1,5 @@
 import type { Movie } from "../../types/movie"
+import toast, {Toaster} from "react-hot-toast"
 import  ErrorMessage  from "../ErrorMessage/ErrorMessage"
 import Loader from "../Loader/Loader"
 import  MovieGrid  from "../MovieGrid/MovieGrid"
@@ -21,7 +22,7 @@ export default function App(){
       setIsError(false);
       const data = await fetchMovies(query);
       if (data.length === 0) {
-        alert(`No movies found for "${query}"`);
+        toast.error(`No movies found for "${query}"`);
       }
       setMovies(data);
     } catch {
@@ -32,6 +33,7 @@ export default function App(){
   }
   return(
     <div className={css.app}>
+    <Toaster position="top-right" />
     <SearchBar onSubmit={handleSearch} />
     {isLoading && <Loader/>}
     {isError && <ErrorMessage/>}
